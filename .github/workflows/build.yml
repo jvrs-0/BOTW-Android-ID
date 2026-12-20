@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,6 +16,24 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      - name: Pasang NDK dan CMake
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;30.0.16248370" "cmake;3.30.4"
+
+      - name: Cache hasil build_deps
+        uses: actions/cache@v4
+        with:
+          path: |
+            android/deps/out
+            android/deps/src
+          key: deps-${{ hashFiles('android/deps/build_deps.sh') }}
+
+      - name: Build dependensi (SDL3, shaderc, opus, font)
+        run: |
+          chmod +x android/deps/*.sh
+          android/deps/build_deps.sh
 
       - name: Build debug APK
         working-directory: android/botwrecompandroid
