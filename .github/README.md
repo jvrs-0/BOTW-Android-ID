@@ -35,7 +35,7 @@ Alur build lengkap ada di `.github/workflows/build.yml`.
 
 ## Ikut menerjemahkan
 
-- Aturan terjemahan (istilah yang dibiarkan Inggris dan pilihan kata) ada di [Catatan_Proyek_BOTW_Android_ID.md](/Catatan_Proyek_BOTW_Android_ID.md).
+- Aturan singkat: jangan ubah kode format seperti `%s` dan `%d`, hindari kata ganti orang, dan istilah teknis seperti shader, driver, mod, dan overlay dibiarkan bahasa Inggris.
 - Cek kelengkapan terjemahan dengan `python3 tools/cek_terjemahan_id.py` dari root repo.
 - Kirim perbaikan lewat Pull Request atau Issue.
 
