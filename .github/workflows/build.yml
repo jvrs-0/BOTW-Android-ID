@@ -41,7 +41,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
+      - name: Cari APK
+        run: find . -name "*.apk"
+
       - uses: actions/upload-artifact@v4
         with:
           name: BOTW-Android-ID-debug
-          path: android/botwrecompandroid/app/build/outputs/apk/debug/*.apk
+          path: android/botwrecompandroid/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
